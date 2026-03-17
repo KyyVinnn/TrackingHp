@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <meta name="theme-color" content="#080c10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>GPS Tracker Pribadi • Neon Dark</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <h1>📍 GPS TRACKER PRIBADI</h1>
+    <div class="header-right">
+      <span class="header-sub">Real-time • Offline-Ready</span>
+      <button class="theme-toggle" id="themeBtn" title="Ganti Tema">☀️</button>
+    </div>
+  </header>
+
+  <!-- ── MAP ── -->
+  <div id="map"></div>
+
+  <!-- ── STATUS ── -->
+  <div class="status-bar" id="status">
+    <span class="status-dot"></span>
+    Siap • Izinkan akses lokasi
+  </div>
+
+  <!-- ── MAIN CONTENT ── -->
+  <div class="main-content">
+
+    <!-- INFO PANEL -->
+    <div class="info-panel">
+
+      <div class="info-row">
+        <span class="label">Latitude</span>
+        <span class="value" id="lat">--</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Longitude</span>
+        <span class="value" id="lon">--</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Akurasi</span>
+        <span class="value" id="acc">-- m</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Terakhir Update</span>
+        <span class="value" id="time">--:--:--</span>
+      </div>
+
+      <!-- Speed & Altitude -->
+      <div class="metric-row">
+        <div class="metric-box">
+          <span class="label">⚡ Kecepatan</span>
+          <span class="value" id="speed">0.0 km/h</span>
+        </div>
+        <div class="metric-box">
+          <span class="label">⛰️ Ketinggian</span>
+          <span class="value" id="alt">-- m</span>
+        </div>
+      </div>
+
+      <!-- Compass -->
+      <div class="compass-wrap">
+        <div class="compass-ring">
+          <div class="compass-needle">
+            <div class="needle-n"></div>
+            <div class="needle-s"></div>
+          </div>
+        </div>
+        <div class="compass-info">
+          <div class="label">🧭 Kompas</div>
+          <div class="compass-deg" id="compassDeg">--°</div>
+          <div class="compass-dir" id="compassDir">Gerakkan perangkat</div>
+        </div>
+      </div>
+
+    </div><!-- /info-panel -->
+
+    <!-- HISTORY PANEL -->
+    <div class="history-panel" id="historyPanel">
+      <div class="history-header">
+        <span class="history-title">🗂 RIWAYAT LOKASI &nbsp;<span id="historyBadge" style="color:var(--neon);font-size:10px">0</span></span>
+        <div class="history-actions" onclick="event.stopPropagation()">
+          <button class="icon-btn" onclick="copyCoords()">📋 Salin</button>
+          <button class="icon-btn" onclick="exportCSV()">⬇ CSV</button>
+          <button class="icon-btn" onclick="exportGPX()">⬇ GPX</button>
+          <span id="collapseIcon" style="color:var(--text-dim);font-size:10px;cursor:pointer">▼</span>
+        </div>
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="history-empty">Belum ada riwayat lokasi</div>
+      </div>
+    </div>
+
+  </div><!-- /main-content -->
+
+  <!-- ── CONTROLS ── -->
+  <div class="control-bar">
+    <button id="btnGet"   class="neon-btn primary">📍 Ambil Lokasi</button>
+    <button id="btnLive"  class="neon-btn danger">🔴 Live Tracking</button>
+    <button id="btnClear" class="neon-btn reset">🗑️ Reset</button>
+  </div>
+
+  <!-- ── TOAST ── -->
+  <div id="toast"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
